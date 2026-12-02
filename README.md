@@ -1,5 +1,9 @@
 # loopcircuit (JavaScript / TypeScript)
 
+[![Version](https://img.shields.io/badge/version-v0.1.0-3178C6.svg)](https://github.com/VikasPatel22/loopcircuit-js)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
+
 Autonomous agent loop governor, circuit-breaker, and anti-thrashing engine for AI agents and LLM execution pipelines.
 
 Zero runtime dependencies. Framework-agnostic. Runs identically in **Node.js**, **VS Code Extensions**, **Cloudflare Workers**, **Deno**, **Bun**, and browsers.
@@ -23,7 +27,12 @@ Zero runtime dependencies. Framework-agnostic. Runs identically in **Node.js**, 
 ## Installation
 
 ```bash
-npm install loopcircuit
+# Install directly from GitHub (auto-compiles ESM + CJS)
+npm install github:VikasPatel22/loopcircuit-js
+
+# Or clone to inspect, customize, and run tests
+git clone https://github.com/VikasPatel22/loopcircuit-js.git
+cd loopcircuit-js && npm install && npm test
 ```
 
 ---
