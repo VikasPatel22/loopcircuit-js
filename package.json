@@ -1,0 +1,57 @@
+{
+  "name": "loopcircuit",
+  "version": "0.1.0",
+  "description": "Autonomous agent loop governor, circuit-breaker, and anti-thrashing engine for AI agents and LLM pipelines.",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "bin": {
+    "loopcircuit": "./dist/cjs/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "ai-agent",
+    "circuit-breaker",
+    "loop-detection",
+    "anti-thrashing",
+    "ai-safety",
+    "reliability",
+    "llm-governance",
+    "zero-dependency",
+    "typescript"
+  ],
+  "author": "Vikas Patel <VikasPatel22@users.noreply.github.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VikasPatel22/loopcircuit-js.git"
+  },
+  "homepage": "https://github.com/VikasPatel22/loopcircuit-js#readme",
+  "bugs": {
+    "url": "https://github.com/VikasPatel22/loopcircuit-js/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
