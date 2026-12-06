@@ -271,3 +271,22 @@ test("auditTraceFile and CLI audit detect clean and looping JSONL traces", () =>
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("normalizeErrorSignature preserves tail distinctions beyond 150 chars for TDD progress", () => {
+  const prefix = `Exit code 1: ${"x".repeat(135)}`;
+  const d = new ThrashDetector({ maxConsecutiveErrors: 3 });
+  [3, 2, 1].forEach((n, idx) => {
+    d.recordAction({
+      stepIndex: idx + 1,
+      toolName: "run_command",
+      arguments: { command: "npm test" },
+      result: null,
+      error: `${prefix} FAILED (failures=${n})`,
+      costUsd: 0,
+      tokensUsed: 0,
+      timestamp: idx + 1,
+      actionHash: `h_${idx}`,
+    });
+    assert.equal(d.detectThrash().hasThrashed, false);
+  });
+});

@@ -130,13 +130,17 @@ export function normalizeErrorSignature(error: string): string {
   if (!error) {
     return "";
   }
-  return error
+  const s = error
     .replace(/0x[0-9a-fA-F]+/g, "0xADDR")
     .replace(/line \d+/gi, "line N")
     .replace(/\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?/g, "TIMESTAMP")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 150);
+    .trim();
+  if (s.length <= 150) {
+    return s;
+  }
+  const digest = sha256Hex(s.slice(136)).slice(0, 8);
+  return `${s.slice(0, 136)}..#${digest}`;
 }
 
 export interface ThrashDetectionResult {
